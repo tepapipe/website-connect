@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard - BestBuddies Pet Grooming</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">🐾 BestBuddies Staff</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container-lg" id="staffDashboard">
+      <div class="dashboard-header" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1)); border: none;">
+        <div>
+          <h1 class="dashboard-title" style="margin-bottom: 0.5rem;">
+            🧑‍⚕️ Hello, <span id="staffWelcomeName">Staff</span>
+          </h1>
+          <p style="color: var(--gray-600); font-size: 1.125rem;">
+            Submit absence requests and stay updated with the team's schedule.
+          </p>
+        </div>
+        <div class="badge badge-info" id="nextDayOffBadge">No upcoming day-off</div>
+      </div>
+
+      <div class="stats-grid" id="staffStats" style="margin-top: 2rem;"></div>
+
+      <div class="grid grid-2" style="margin-top: 2rem;">
+        <div>
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">📄 Request Time Off</h2>
+            </div>
+            <div class="card-body">
+              <form id="absenceForm">
+                <div class="form-group">
+                  <label for="absenceDate" class="form-label">Date of absence</label>
+                  <input type="date" id="absenceDate" class="calendar-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="absenceReason" class="form-label">Reason</label>
+                  <textarea id="absenceReason" class="form-input" placeholder="Tell us why you need to be absent" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Proof (image or PDF)</label>
+                  <input type="file" id="absenceProof" class="form-input" accept="image/*,.pdf">
+                  <small class="text-muted">Optional but recommended for approvals.</small>
+                </div>
+                <button class="btn btn-primary" type="submit" style="width: 100%;">Submit Request</button>
+              </form>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🗓️ Calendar</h2>
+            </div>
+            <div class="card-body">
+              <div id="staffCalendar"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="section" style="margin-top: 2rem;">
+        <h2 class="section-title">📋 Absence History</h2>
+        <div id="absenceHistory"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 BestBuddies Pet Grooming. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
+
